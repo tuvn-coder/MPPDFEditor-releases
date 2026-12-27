@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!--
+  Tác giả : Vũ Ngọc Tú
+  Bản quyền © 2026 Vũ Ngọc Tú. Bảo lưu mọi quyền.
+  Phần mềm này là tác phẩm được bảo hộ quyền tác giả theo Luật Sở hữu trí tuệ
+  Việt Nam (Luật số 50/2005/QH11, sửa đổi, bổ sung 2009, 2019, 2022), Điều 22
+  về chương trình máy tính. Nghiêm cấm sao chép, sửa đổi, phân phối hoặc sử dụng
+  vì mục đích thương mại khi chưa có sự đồng ý bằng văn bản của tác giả.
+-->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MP PDF Editor – Sửa PDF bản scan, nhận dạng chữ tiếng Việt</title>
+<meta name="description" content="MP PDF Editor: sửa trực tiếp PDF bản scan, nhận dạng chữ (OCR) tiếng Việt, chuyển sang Word / Excel, ghi chú, đóng dấu, ký số. Dùng thử miễn phí 30 ngày.">
+<link rel="icon" href="img/logo.png">
+<style>
+:root{--accent:#0067C0;--accent2:#005BA8;--ink:#1F1F1F;--sub:#5F5F5F;--bg:#F3F3F3;--card:#FFFFFF;--line:#E5E5E5;--dark:#3A3F47}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* thanh trên */
+header{position:sticky;top:0;z-index:10;background:var(--dark);border-bottom:2px solid var(--accent)}
+header .wrap{display:flex;align-items:center;height:56px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;font-size:17px}
+.brand img{width:28px;height:28px}
+nav{margin-left:auto;display:flex;gap:4px}
+nav a{color:#E8E8E8;padding:6px 12px;border-radius:4px;font-size:14px}
+nav a:hover{background:#535A64;color:#fff}
+/* hero */
+.hero{padding:72px 0 40px;text-align:center}
+.hero h1{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-size:44px;line-height:1.15;margin:0 0 14px;font-weight:600;letter-spacing:-.5px}
+.hero h1 span{color:var(--accent)}
+.hero p.lead{font-size:19px;color:var(--sub);max-width:720px;margin:0 auto 28px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:6px;font-weight:600;font-size:16px;border:1px solid transparent;transition:background .15s,transform .15s}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(0,103,192,.25)}
+.btn.primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:#D1D1D1}
+.btn.ghost:hover{background:#F7F7F7}
+.btn svg{width:20px;height:20px}
+.meta{margin-top:14px;color:var(--sub);font-size:14px}
+.shot{margin:44px auto 0;max-width:1060px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.12);background:#fff}
+.shot img{display:block;width:100%;height:auto}
+/* mục */
+section{padding:64px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-size:30px;margin:0 0 8px;font-weight:600;text-align:center}
+.sub{color:var(--sub);text-align:center;margin:0 auto 36px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 6px 20px rgba(0,0,0,.07);transform:translateY(-2px)}
+.card .ic{width:40px;height:40px;border-radius:8px;background:#E5EEF8;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.card .ic svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:0 0 6px;font-size:17px;font-weight:600}
+.card p{margin:0;color:var(--sub);font-size:15px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gallery figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.gallery img{display:block;width:100%;height:auto;cursor:zoom-in}
+.gallery figcaption{padding:12px 16px;color:var(--sub);font-size:14px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 20px 20px 64px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center}
+.step h3{margin:0 0 4px;font-size:16px}
+.step p{margin:0;color:var(--sub);font-size:14.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px}
+.box h3{margin:0 0 10px;font-size:18px}
+.box ul{margin:0;padding-left:20px;color:var(--sub)}
+.box li{margin:4px 0}
+.price{font-size:15px;color:var(--sub)}
+.contact{line-height:1.9}
+.contact b{color:var(--ink)}
+footer{background:var(--dark);color:#C9CDD2;font-size:14px;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff}
+.note{font-size:13px;color:#9AA1A9;margin-top:6px;max-width:640px}
+/* xem ảnh lớn */
+#zoom{position:fixed;inset:0;background:rgba(20,22,25,.85);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:24px}
+#zoom img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+@media (max-width:760px){.hero h1{font-size:32px}.gallery,.two{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><img src="img/logo.png" alt="">MP PDF Editor</div>
+  <nav><a href="#tinh-nang">Tính năng</a><a href="#hinh-anh">Hình ảnh</a><a href="#cai-dat">Cài đặt</a><a href="#ban-quyen">Bản quyền</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Sửa PDF bản scan<br><span>như sửa Word</span></h1>
+  <p class="lead">Nhận dạng chữ tiếng Việt, sửa trực tiếp trên bản scan mà vẫn giữ nguyên font và nét chữ gốc, chuyển sang Word / Excel, ghi chú, đóng dấu, ký số – tất cả trong một phần mềm gọn nhẹ cho Windows.</p>
+  <div class="btns">
+    <a class="btn primary" id="dl" href="https://github.com/tuvn-coder/MPPDFEditor-releases/releases/latest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+      <span id="dl-text">Tải về – dùng thử miễn phí 30 ngày</span></a>
+    <a class="btn ghost" href="#tinh-nang">Xem tính năng</a>
+  </div>
+  <div class="meta" id="dl-meta">Windows 10 / 11 (64-bit) · có sẵn bộ nhận dạng chữ tiếng Việt, không cần cài thêm</div>
+  <div class="shot"><img src="img/main.webp" alt="Giao diện MP PDF Editor" width="1920" height="1055"></div>
+</div></div>
+
+<section id="tinh-nang" class="alt"><div class="wrap">
+  <h2>Mọi thứ cần cho tài liệu scan</h2>
+  <p class="sub">Thiết kế cho người làm hồ sơ, hợp đồng, chứng từ hằng ngày: mở là sửa được, không cần đổi qua lại nhiều phần mềm.</p>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 9h8M8 12h8M8 15h5"/></svg></div>
+      <h3>Nhận dạng chữ (OCR)</h3><p>Nhận dạng tiếng Việt và tiếng Anh; nhận dạng lại riêng vùng bị mờ, xấu chỉ bằng cách khoanh vùng.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg></div>
+      <h3>Sửa chữ trên bản scan</h3><p>Bấm vào đoạn chữ là sửa được; chữ mới tự khớp font, cỡ chữ và độ đậm nhạt giống bản gốc.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13l2 2 3-4"/></svg></div>
+      <h3>Chuyển Word / Excel / ảnh</h3><p>Xuất ra Word giữ bố cục, con dấu giữ đúng vị trí; bảng biểu chuyển thẳng sang Excel.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></div>
+      <h3>Tìm kiếm (Ctrl+F)</h3><p>Tìm chữ trên mọi trang, cả bản scan; gõ không dấu vẫn tìm được; danh sách kết quả kèm số trang.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/></svg></div>
+      <h3>Ghi chú, tô sáng</h3><p>Tô màu đoạn chữ và ghi chú bên lề, trả lời ghi chú; lưu thành comment PDF chuẩn.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M8 20h8M12 16v4"/></svg></div>
+      <h3>Đóng dấu, chữ ký, watermark</h3><p>Tách dấu đỏ ra lớp riêng, đóng dấu lên nhiều trang, watermark tuỳ font / góc / độ mờ.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3>Ký số, mật khẩu, che thông tin</h3><p>Ký số PDF, đặt mật khẩu, che và xoá hẳn thông tin nhạy cảm trước khi gửi đi.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6zM9 12h6M12 9v6"/></svg></div>
+      <h3>Quản lý trang</h3><p>Thêm, xoá, xoay, cắt, chỉnh thẳng trang nghiêng; gộp nhiều file và ảnh thành một PDF.</p></div>
+  </div>
+</div></section>
+
+<section id="hinh-anh"><div class="wrap">
+  <h2>Giao diện gọn, quen thuộc</h2>
+  <p class="sub">Phong cách Windows 11: nhẹ mắt, ít nút thừa, phím tắt như các phần mềm văn phòng.</p>
+  <div class="gallery">
+    <figure><img src="img/search.webp" alt="Tìm kiếm trong tài liệu" loading="lazy"><figcaption>Tìm kiếm Ctrl+F: kết quả có trích đoạn và số trang, bấm để nhảy tới.</figcaption></figure>
+    <figure><img src="img/note.webp" alt="Ghi chú bên lề" loading="lazy"><figcaption>Tô màu đoạn chữ và ghi chú bên lề, trả lời ghi chú.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="cai-dat" class="alt"><div class="wrap">
+  <h2>Cài đặt trong 1 phút</h2>
+  <p class="sub">Không cần quyền quản trị, không cài thêm phần mềm nào khác.</p>
+  <div class="steps">
+    <div class="step"><h3>Tải bộ cài</h3><p>Bấm nút “Tải về” ở đầu trang để tải file <b>MP_PDF_Editor_Setup</b>.</p></div>
+    <div class="step"><h3>Chạy cài đặt</h3><p>Nếu Windows hiện “Windows protected your PC”, bấm <b>More info → Run anyway</b>.</p></div>
+    <div class="step"><h3>Dùng thử 30 ngày</h3><p>Mở file PDF hoặc ảnh scan và dùng đầy đủ tính năng.</p></div>
+    <div class="step"><h3>Tự cập nhật</h3><p>Có bản mới, phần mềm tự báo và cài đè, giữ nguyên cài đặt và bản quyền.</p></div>
+  </div>
+</div></section>
+
+<section id="ban-quyen"><div class="wrap">
+  <h2>Bản quyền</h2>
+  <p class="sub">Dùng thử miễn phí 30 ngày. Sau đó cần key kích hoạt cho từng máy.</p>
+  <div class="two">
+    <div class="box">
+      <h3>Cách kích hoạt</h3>
+      <ul>
+        <li>Mở phần mềm → <b>Trợ giúp → Kích hoạt bản quyền…</b></li>
+        <li>Gửi <b>mã máy</b> hiện trong cửa sổ đó cho tác giả.</li>
+        <li>Nhận key, dán vào ô kích hoạt là xong.</li>
+      </ul>
+      <p class="price">Liên hệ tác giả để được báo giá và cấp key.</p>
+    </div>
+    <div class="box contact">
+      <h3>Liên hệ</h3>
+      Tác giả: <b>Vũ Ngọc Tú</b><br>
+      Liên hệ: <b><a href="tel:0868890966">0868 890 966</a></b><br>
+      Email: <b><a href="mailto:tuvn.gtvt@gmail.com">tuvn.gtvt@gmail.com</a></b>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>Bản quyền © 2026 Vũ Ngọc Tú. Bảo lưu mọi quyền.
+    <div class="note">Phần mềm được bảo hộ quyền tác giả theo Luật Sở hữu trí tuệ Việt Nam (Luật số 50/2005/QH11, sửa đổi, bổ sung 2009, 2019, 2022), Điều 22 về chương trình máy tính. Có dùng Tesseract OCR (Apache 2.0), Qt for Python (LGPL v3), PyMuPDF (AGPL v3), OpenCV (Apache 2.0).</div></div>
+  <div><a href="https://github.com/tuvn-coder/MPPDFEditor-releases/releases">Các phiên bản đã phát hành</a></div>
+</div></footer>
+
+<div id="zoom"><img alt=""></div>
+<script>
+// nút tải luôn trỏ tới bản mới nhất (đọc từ GitHub), lỗi mạng thì giữ link trang phát hành
+fetch("https://api.github.com/repos/tuvn-coder/MPPDFEditor-releases/releases/latest")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(rel => {
+    const a = (rel.assets || []).find(x => /\.exe$/i.test(x.name));
+    if (!a) return;
+    document.getElementById("dl").href = a.browser_download_url;
+    document.getElementById("dl-text").textContent = "Tải về " + rel.tag_name + " – dùng thử miễn phí 30 ngày";
+    const d = new Date(rel.published_at);
+    document.getElementById("dl-meta").textContent =
+      Math.round(a.size / 1048576) + " MB · phát hành " + d.toLocaleDateString("vi-VN") + " · Windows 10 / 11 (64-bit)";
+  }).catch(() => {});
+// bấm ảnh để xem lớn
+const z = document.getElementById("zoom");
+document.querySelectorAll(".gallery img, .shot img").forEach(i => i.addEventListener("click", () => {
+  z.querySelector("img").src = i.src; z.style.display = "flex"; }));
+z.addEventListener("click", () => z.style.display = "none");
+</script>
+</body>
+</html>
